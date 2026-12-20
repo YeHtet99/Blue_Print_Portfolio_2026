@@ -7,7 +7,7 @@ export const profile = {
   github: "https://github.com/YeHtet99",
   linkedin: "https://www.linkedin.com/in/ye-myint-htet-73a88122/",
   summary:
-    "Software Engineer with 4+ years of professional experience building frontend and backend solutions across ESG platforms, carbon emissions reporting systems, and HR management applications."
+    "I build clear, reliable applications for ESG reporting, carbon management, and HR operations."
 };
 
 export const navigation = [
@@ -99,24 +99,42 @@ export const experience = [
     role: "Software Engineer",
     company: "Evercomm Singapore",
     period: "Nov 2025 — Present",
-    summary: "ESG dashboards, reporting workflows, Redis, and MongoDB.",
-    tags: ["ESG", "Dashboards", "Redis", "MongoDB"]
+    project: "NXStart",
+    summary: "ESG reporting and dashboard workflows.",
+    contributions: [
+      "Worked on dashboard states when users changed reporting scope.",
+      "Handled loading and failed requests to prevent stale KPI values from appearing.",
+      "Contributed to target setup and data-entry workflows."
+    ],
+    tags: ["React", "MobX", "Node.js", "MongoDB"]
   },
   {
     number: "02",
     role: "Mid-Level Full Stack Developer",
     company: "Evercomm Singapore",
     period: "Sep 2023 — Oct 2025",
-    summary: "Carbon emissions, CO2e services, and Excel workflows.",
-    tags: ["Carbon emissions", "CO2e", "Full stack", "Excel"]
+    project: "NXMap",
+    summary: "Carbon emissions management and reporting.",
+    contributions: [
+      "Built features for emissions dashboards and activity records.",
+      "Worked on reporting across parent companies, subsidiaries, and facilities.",
+      "Contributed to CO₂e aggregation and Excel import and export workflows."
+    ],
+    tags: ["React", "Node.js", "Express", "MongoDB"]
   },
   {
     number: "03",
     role: "Junior Frontend Developer",
     company: "Kumo Solutions",
     period: "Jul 2022 — Aug 2023",
-    summary: "HR workflows, React forms, reporting, and exports.",
-    tags: ["HRMS", "React", "Forms", "Reporting"]
+    project: "Alliance HRMS",
+    summary: "Employee leave and attendance workflows for HR teams.",
+    contributions: [
+      "Built leave forms connected to permission-aware APIs.",
+      "Worked on attendance reports with branch and department filters.",
+      "Contributed to CSV, Excel, and PDF exports."
+    ],
+    tags: ["React", "REST APIs", "DataTables"]
   }
 ];
 

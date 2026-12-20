@@ -110,6 +110,16 @@ export default function Portfolio() {
           scrollTrigger: { trigger: section, start: "top 76%", once: true }
         });
       });
+      const motionPreferences = gsap.matchMedia();
+      motionPreferences.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(".about-copy strong", { backgroundSize: "0% 100%" }, {
+          backgroundSize: "100% 100%",
+          duration: 0.75,
+          stagger: 0.28,
+          ease: "power2.out",
+          scrollTrigger: { trigger: ".about-copy", start: "top 80%", once: true }
+        });
+      });
       gsap.to(".hero-orbit", { rotate: 360, duration: 26, ease: "none", repeat: -1 });
       gsap.to(".hero-orbit--inner", { rotate: -360, duration: 18, ease: "none", repeat: -1 });
     }, currentRoot);
@@ -158,13 +168,14 @@ export default function Portfolio() {
         <div className="hero-glow hero-glow--two" />
         <div className="hero-inner">
           <div className="hero-copy">
-            <p className="eyebrow" data-reveal><span className="status-dot" /> Available for thoughtful product work</p>
-            <h1 data-reveal>Systems that stay <em>clear</em> when the data gets complex.</h1>
+            <p className="eyebrow" data-reveal><span className="status-dot" /> Software Engineer · Full-stack development</p>
+            <h1 className="hero-name" data-reveal><em>Ye</em> Myint Htet</h1>
             <p className="hero-summary" data-reveal>{profile.summary}</p>
             <div className="hero-actions" data-reveal><a className="button button--orange" href="#work">Explore the work <ArrowDownRight size={17} /></a><a className="text-link" href={`mailto:${profile.email}`}>Let&apos;s connect <ArrowUpRight size={16} /></a></div>
             <div className="hero-meta" data-reveal><span>BASED IN<br /><b>{profile.location}</b></span><span>FOCUS<br /><b>Full-stack product systems</b></span><span>LANGUAGE<br /><b>English / 日本語 N3</b></span></div>
           </div>
-          <motion.div className="portrait-wrap" style={{ x: smoothX, y: smoothY }} data-reveal>
+          <motion.div className="portrait-motion" style={{ x: smoothX, y: smoothY }} data-reveal>
+          <div className="portrait-wrap">
             <figure className="portrait-card">
               <img src="/images/portrait.png" alt="Professional portrait of Ye Myint Htet" />
               <span className="portrait-corner portrait-corner--tl" aria-hidden="true" /><span className="portrait-corner portrait-corner--tr" aria-hidden="true" /><span className="portrait-corner portrait-corner--bl" aria-hidden="true" /><span className="portrait-corner portrait-corner--br" aria-hidden="true" />
@@ -175,6 +186,7 @@ export default function Portfolio() {
               <div className="ann ann-l" style={{ top: 300 }}><b>ESG &amp; emissions</b><span>NXStart · NXMap<br />dashboards</span></div>
               <div className="ann ann-r" style={{ top: 384 }}><b>HR operations</b><span>Alliance HRMS leave<br />&amp; attendance</span></div>
             </figure>
+          </div>
           </motion.div>
         </div>
         <div className="hero-foot"><span>SCROLL TO EXPLORE</span><div className="scroll-line" /><span>01 / 06</span></div>
@@ -183,8 +195,17 @@ export default function Portfolio() {
       <section id="about" className="section-shell about-shell">
         <BlueprintGrid className="section-grid" /><div className="container">
           <div className="section-intro" data-section-reveal><SectionLabel number="01" children="About the engineer" /><p className="section-note">A product-minded engineer with an eye for the signal inside the noise.</p></div>
-          <div className="about-grid"><h2 data-section-reveal>I build the connective tissue between a user&apos;s question and a system&apos;s answer.</h2><div className="about-copy" data-section-reveal><p>My work sits at the intersection of frontend clarity and backend structure: data-rich applications, useful workflows, and systems that make complex work feel more navigable.</p><p>I care about the small decisions that create trust — a clear state, a dependable API, a report that arrives in the right shape, a release that behaves the way the team expects.</p><a className="text-link" href="#expertise">See how I work <ArrowDownRight size={16} /></a></div></div>
-          <div className="stats-row" data-section-reveal><div><strong>04<span>+</span></strong><small>YEARS OF EXPERIENCE</small></div><div><strong>03</strong><small>PROFESSIONAL PRODUCTS</small></div><div><strong>N3</strong><small>JLPT PASSED</small></div></div>
+          <div className="about-grid">
+            <div data-section-reveal><h2>Building thoughtful software for <span className="about-highlight">real-world work.</span></h2><p className="about-location"><span aria-hidden="true" /> Based in Mandalay, Myanmar</p></div>
+            <div className="about-copy" data-section-reveal>
+              <p>I’m a software engineer with <strong>over four years of full-stack experience</strong> building applications for ESG reporting, carbon emissions management, and HR operations.</p>
+              <p>My work spans <strong>responsive interfaces, backend services, and data workflows</strong>—turning complex business requirements into practical, maintainable software.</p>
+              <p>I focus on <strong>reliable user experiences</strong>, from clear loading and error states to consistent reporting and reusable components.</p>
+              <div className="about-focus" aria-label="Areas of focus"><span>Full-stack development</span><span>Reporting workflows</span><span>System integration</span></div>
+              <a className="text-link" href="#expertise">See how I work <ArrowDownRight size={16} /></a>
+            </div>
+          </div>
+          <div className="stats-row"><div data-section-reveal><strong>04<span>+</span></strong><small>YEARS OF EXPERIENCE</small></div><div data-section-reveal><strong>03</strong><small>PROFESSIONAL PRODUCTS</small></div><div data-section-reveal><strong>N3</strong><small>JLPT PASSED</small></div></div>
         </div>
       </section>
 
@@ -192,7 +213,27 @@ export default function Portfolio() {
 
       <section id="expertise" className="section-shell expertise-shell"><div className="container"><div className="section-intro" data-section-reveal><SectionLabel number="02" children="Technical expertise" /><p className="section-note">A working map of the tools I use to turn product intent into reliable systems.</p></div><div className="expertise-layout"><div className="skill-list" role="tablist" aria-label="Technical expertise categories">{skills.map((skill) => <button key={skill.id} className={skill.id === skillId ? "skill-tab is-active" : "skill-tab"} onClick={() => setSkillId(skill.id)} role="tab" aria-selected={skill.id === skillId}><span>{skill.index}</span><b>{skill.label}</b><ArrowUpRight size={15} /></button>)}</div><div className="expertise-detail" data-section-reveal><div className="detail-top"><span>SELECTED LAYER / {activeSkill.index}</span><span className="live-chip"><i /> ACTIVE</span></div><AnimatePresence mode="wait"><motion.div key={activeSkill.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}><h3>{activeSkill.label}</h3><p>{activeSkill.description}</p><div className="tech-cloud">{activeSkill.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></motion.div></AnimatePresence><div className="detail-diagram"><span>INPUT</span><div className="mini-line"><i /><i /><i /></div><span>OUTPUT</span></div></div></div></div></section>
 
-      <section id="experience" className="section-shell experience-shell"><div className="container"><div className="section-intro" data-section-reveal><SectionLabel number="03" children="Professional experience" /><p className="section-note">A timeline of systems, teams, and product contexts.</p></div><div className="experience-list">{experience.map((item) => <article className="experience-card" key={item.number} data-section-reveal><div className="experience-number">{item.number}</div><div className="experience-main"><div className="experience-heading"><div><h3>{item.role}</h3><p>{item.company}</p></div><time>{item.period}</time></div><p className="experience-summary">{item.summary}</p><div className="tag-row">{item.tags.map((tag) => <span key={tag}>{tag}</span>)}</div></div><ArrowUpRight className="experience-arrow" size={18} /></article>)}</div></div></section>
+      <section id="experience" className="section-shell experience-shell" aria-labelledby="experience-title">
+        <div className="container">
+          <div className="section-intro" data-section-reveal>
+            <div><SectionLabel number="03" children="Professional experience" /><h2 id="experience-title" className="experience-title">Building systems that matter.</h2></div>
+            <p className="section-note">Roles, products, and the contributions behind the systems I’ve helped build.</p>
+          </div>
+          <div className="experience-list">
+            {experience.map((item, index) => <article className={`experience-card${index === 0 ? " experience-card--current" : ""}`} key={item.number} data-section-reveal>
+              <div className="experience-number" aria-hidden="true">{item.number}</div>
+              <div className="experience-main">
+                <div className="experience-heading"><div><h3>{item.role}</h3><p>{item.company}</p></div><span className="experience-period">{index === 0 && <span className="experience-current-dot" aria-hidden="true" />}{item.period}</span></div>
+                <p className="experience-project"><span>Project</span> {item.project}</p>
+                <p className="experience-summary">{item.summary}</p>
+                <p className="experience-contributions-label">Selected contributions</p>
+                <ul className="experience-contributions">{item.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}</ul>
+                <ul className="experience-technologies" aria-label="Technologies used">{item.tags.map((tag) => <li key={tag}>{tag}</li>)}</ul>
+              </div>
+            </article>)}
+          </div>
+        </div>
+      </section>
 
       <section id="architecture" className="section-shell architecture-shell"><BlueprintGrid className="section-grid" /><div className="container"><div className="section-intro" data-section-reveal><SectionLabel number="04" children="Four chapters of engineering" /><p className="section-note">The way I think about moving from a product surface to a dependable delivery loop.</p></div><div className="chapter-layout"><div className="chapter-list" role="tablist" aria-label="Engineering chapters">{chapters.map((chapter) => <button key={chapter.id} className={chapter.id === chapterId ? "chapter-tab is-active" : "chapter-tab"} onClick={() => setChapterId(chapter.id)} role="tab" aria-selected={chapter.id === chapterId}><span>{chapter.step}</span><b>{chapter.title}</b><small>{chapter.kicker}</small></button>)}</div><div className="chapter-content" data-section-reveal><AnimatePresence mode="wait"><motion.div key={activeChapter.id} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -14 }} transition={{ duration: 0.3 }}><h3>{activeChapter.title}</h3><p>{activeChapter.copy}</p></motion.div></AnimatePresence><ArchitectureDiagram chapter={activeChapter} /></div></div></div></section>
 
