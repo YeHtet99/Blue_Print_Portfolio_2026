@@ -5,7 +5,7 @@ import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motio
 import { ArrowDownRight, ArrowUpRight, Check, Github, Linkedin, Mail, Menu, MoveUpRight, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
-import { chapters, experience, navigation, profile, projects, skills } from "@/data/content";
+import { experience, navigation, profile, projects, skills } from "@/data/content";
 import EngineeringDisciplines from "@/components/disciplines/EngineeringDisciplines";
 
 gsap.registerPlugin(ScrollTrigger);
@@ -32,65 +32,11 @@ function BlueprintGrid({ className = "" }) {
   return <div className={`blueprint-grid ${className}`} aria-hidden="true" />;
 }
 
-function ProjectVisual({ tone, id }) {
-  return (
-    <div className={`project-visual project-visual--${tone}`} aria-hidden="true">
-      <div className="visual-topline"><span>{id}</span><span>LIVE / SYSTEM MAP</span></div>
-      <div className="visual-canvas">
-        <div className="visual-axis" />
-        <div className="visual-node visual-node--one"><i />01 <b>INPUT</b></div>
-        <div className="visual-node visual-node--two"><i />02 <b>PROCESS</b></div>
-        <div className="visual-node visual-node--three"><i />03 <b>OUTPUT</b></div>
-        <svg viewBox="0 0 420 220" preserveAspectRatio="none">
-          <path d="M42 161 C 100 85, 128 184, 198 110 S 287 55, 362 74" />
-          <path d="M42 161 C 100 208, 168 198, 224 140 S 310 100, 362 74" className="secondary" />
-        </svg>
-        <div className="visual-readout"><span>CO₂e</span><strong>04.2</strong><em>trace</em></div>
-      </div>
-      <div className="visual-footer"><span>VERIFIED SCOPE</span><span>01 / 03</span></div>
-    </div>
-  );
-}
-
-function ArchitectureDiagram({ chapter }) {
-  return (
-    <div className="architecture-stage">
-      <div className="stage-header"><span>FLOW / {chapter.step}</span><span>INTERACTIVE SCHEMATIC</span></div>
-      <div className="architecture-canvas">
-        <svg viewBox="0 0 720 390" role="img" aria-label={`${chapter.title} schematic`}>
-          <defs>
-            <linearGradient id="lineGradient" x1="0" x2="1">
-              <stop offset="0" stopColor="#ff8a00" />
-              <stop offset="1" stopColor="#a9e7f5" />
-            </linearGradient>
-            <filter id="softGlow"><feGaussianBlur stdDeviation="4" result="blur" /><feMerge><feMergeNode in="blur" /><feMergeNode in="SourceGraphic" /></feMerge></filter>
-          </defs>
-          <path d="M108 193 H272 M448 193 H612" className="diagram-path" />
-          <path d="M360 70 V316" className="diagram-spine" />
-          <path d="M108 193 C 190 193, 202 70, 360 70 S 512 193, 612 193" className="diagram-flow" />
-          <path d="M108 193 C 210 193, 220 316, 360 316 S 514 193, 612 193" className="diagram-flow diagram-flow--secondary" />
-          {[{x:108,y:193,label:chapter.nodes[0],position:"start"},{x:360,y:70,label:chapter.nodes[1],position:"top"},{x:360,y:316,label:chapter.nodes[2],position:"bottom"},{x:612,y:193,label:"DELIVERY",position:"end"}].map((node) => (
-            <g key={node.label} className={`diagram-node diagram-node--${node.position}`}>
-              <circle cx={node.x} cy={node.y} r="7" />
-              <circle cx={node.x} cy={node.y} r="17" className="ring" />
-              <text x={node.x} y={node.y + (node.position === "top" ? -32 : node.position === "bottom" ? 48 : 38)} textAnchor="middle">{node.label}</text>
-            </g>
-          ))}
-          <text x="360" y="198" textAnchor="middle" className="diagram-center">SYSTEM</text>
-          <text x="360" y="217" textAnchor="middle" className="diagram-sub">{chapter.step} / 04</text>
-        </svg>
-        <div className="stage-legend"><span><i className="dot dot--orange" />request path</span><span><i className="dot dot--blue" />response path</span></div>
-      </div>
-    </div>
-  );
-}
-
 export default function Portfolio() {
   const root = useRef(null);
   const [menuOpen, setMenuOpen] = useState(false);
-  const [activeSection, setActiveSection] = useState("about");
+  const [activeSection, setActiveSection] = useState("top");
   const [skillId, setSkillId] = useState(skills[0].id);
-  const [chapterId, setChapterId] = useState(chapters[0].id);
   const cursorX = useMotionValue(0);
   const cursorY = useMotionValue(0);
   const smoothX = useSpring(cursorX, { stiffness: 90, damping: 22 });
@@ -124,12 +70,28 @@ export default function Portfolio() {
       gsap.to(".hero-orbit--inner", { rotate: -360, duration: 18, ease: "none", repeat: -1 });
     }, currentRoot);
     const sections = [...currentRoot.querySelectorAll("section[id]")];
-    const observer = new IntersectionObserver((entries) => {
-      const visible = entries.filter((entry) => entry.isIntersecting).sort((a, b) => b.intersectionRatio - a.intersectionRatio)[0];
-      if (visible) setActiveSection(visible.target.id);
-    }, { rootMargin: "-30% 0px -55%", threshold: [0.05, 0.2, 0.5] });
-    sections.forEach((section) => observer.observe(section));
-    return () => { observer.disconnect(); ctx.revert(); };
+    let frame = null;
+    const updateActiveSection = () => {
+      frame = null;
+      const referenceLine = window.innerHeight * 0.35;
+      const current = sections.find((section) => {
+        const bounds = section.getBoundingClientRect();
+        return bounds.top <= referenceLine && bounds.bottom > referenceLine;
+      });
+      if (current) setActiveSection(current.id);
+    };
+    const onScroll = () => {
+      if (frame === null) frame = window.requestAnimationFrame(updateActiveSection);
+    };
+    window.addEventListener("scroll", onScroll, { passive: true });
+    window.addEventListener("resize", onScroll);
+    updateActiveSection();
+    return () => {
+      window.removeEventListener("scroll", onScroll);
+      window.removeEventListener("resize", onScroll);
+      if (frame !== null) window.cancelAnimationFrame(frame);
+      ctx.revert();
+    };
   }, []);
 
   useEffect(() => {
@@ -142,8 +104,18 @@ export default function Portfolio() {
   }, [cursorX, cursorY]);
 
   const activeSkill = skills.find((skill) => skill.id === skillId) ?? skills[0];
-  const activeChapter = chapters.find((chapter) => chapter.id === chapterId) ?? chapters[0];
   const closeMenu = () => setMenuOpen(false);
+  const handleSkillKeyDown = (event, index) => {
+    let nextIndex;
+    if (event.key === "ArrowDown" || event.key === "ArrowRight") nextIndex = (index + 1) % skills.length;
+    else if (event.key === "ArrowUp" || event.key === "ArrowLeft") nextIndex = (index - 1 + skills.length) % skills.length;
+    else if (event.key === "Home") nextIndex = 0;
+    else if (event.key === "End") nextIndex = skills.length - 1;
+    else return;
+    event.preventDefault();
+    setSkillId(skills[nextIndex].id);
+    document.getElementById(`skill-tab-${skills[nextIndex].id}`)?.focus();
+  };
 
   return (
     <main ref={root}>
@@ -151,14 +123,14 @@ export default function Portfolio() {
       <header className="site-header">
         <a href="#top" className="brand" aria-label="Ye Myint Htet home"><BlueprintMark /><span>YE / MYINT HTET</span></a>
         <nav className="desktop-nav" aria-label="Primary navigation">
-          {navigation.map((item) => <a key={item.id} className={activeSection === item.id ? "is-active" : ""} href={`#${item.id}`}>{item.label}<span /></a>)}
+          {navigation.map((item) => <a key={item.id} className={activeSection === item.id ? "is-active" : ""} aria-current={activeSection === item.id ? "location" : undefined} href={`#${item.id}`}>{item.label}<span /></a>)}
         </nav>
         <a className="header-contact" href={`mailto:${profile.email}`}>Start a conversation <ArrowUpRight size={14} /></a>
         <button className="menu-toggle" type="button" aria-label={menuOpen ? "Close menu" : "Open menu"} aria-expanded={menuOpen} onClick={() => setMenuOpen((value) => !value)}>{menuOpen ? <X size={20} /> : <Menu size={20} />}</button>
       </header>
       <AnimatePresence>
         {menuOpen && <motion.nav className="mobile-nav" initial={{ opacity: 0, height: 0 }} animate={{ opacity: 1, height: "auto" }} exit={{ opacity: 0, height: 0 }} aria-label="Mobile navigation">
-          {navigation.map((item) => <a key={item.id} href={`#${item.id}`} onClick={closeMenu}><span>{item.label}</span><ArrowUpRight size={16} /></a>)}
+          {navigation.map((item) => <a key={item.id} className={activeSection === item.id ? "is-active" : ""} aria-current={activeSection === item.id ? "location" : undefined} href={`#${item.id}`} onClick={closeMenu}><span>{item.label}</span><ArrowUpRight size={16} /></a>)}
         </motion.nav>}
       </AnimatePresence>
 
@@ -211,7 +183,28 @@ export default function Portfolio() {
 
       <EngineeringDisciplines />
 
-      <section id="expertise" className="section-shell expertise-shell"><div className="container"><div className="section-intro" data-section-reveal><SectionLabel number="02" children="Technical expertise" /><p className="section-note">A working map of the tools I use to turn product intent into reliable systems.</p></div><div className="expertise-layout"><div className="skill-list" role="tablist" aria-label="Technical expertise categories">{skills.map((skill) => <button key={skill.id} className={skill.id === skillId ? "skill-tab is-active" : "skill-tab"} onClick={() => setSkillId(skill.id)} role="tab" aria-selected={skill.id === skillId}><span>{skill.index}</span><b>{skill.label}</b><ArrowUpRight size={15} /></button>)}</div><div className="expertise-detail" data-section-reveal><div className="detail-top"><span>SELECTED LAYER / {activeSkill.index}</span><span className="live-chip"><i /> ACTIVE</span></div><AnimatePresence mode="wait"><motion.div key={activeSkill.id} initial={{ opacity: 0, y: 10 }} animate={{ opacity: 1, y: 0 }} exit={{ opacity: 0, y: -10 }} transition={{ duration: 0.25 }}><h3>{activeSkill.label}</h3><p>{activeSkill.description}</p><div className="tech-cloud">{activeSkill.technologies.map((technology) => <span key={technology}>{technology}</span>)}</div></motion.div></AnimatePresence><div className="detail-diagram"><span>INPUT</span><div className="mini-line"><i /><i /><i /></div><span>OUTPUT</span></div></div></div></div></section>
+      <section id="expertise" className="section-shell expertise-shell" aria-labelledby="expertise-title">
+        <div className="container">
+          <div className="section-intro" data-section-reveal>
+            <div><SectionLabel number="02" children="Technical expertise" /><h2 id="expertise-title" className="expertise-title">Tools, applied with purpose.</h2></div>
+            <p className="section-note">Explore the tools I use and the work they support.</p>
+          </div>
+          <div className="expertise-layout">
+            <div className="skill-list" role="tablist" aria-label="Technical expertise categories" aria-orientation="vertical">
+              {skills.map((skill, index) => <button key={skill.id} id={`skill-tab-${skill.id}`} className={skill.id === skillId ? "skill-tab is-active" : "skill-tab"} onClick={() => setSkillId(skill.id)} onKeyDown={(event) => handleSkillKeyDown(event, index)} role="tab" aria-selected={skill.id === skillId} aria-controls="skill-panel" tabIndex={skill.id === skillId ? 0 : -1}><span>{skill.index}</span><b>{skill.label}</b><ArrowUpRight size={15} aria-hidden="true" /></button>)}
+            </div>
+            <div id="skill-panel" className="expertise-detail" role="tabpanel" aria-labelledby={`skill-tab-${activeSkill.id}`} tabIndex={0} data-section-reveal>
+              <div className="detail-top"><span>SELECTED LAYER / {activeSkill.index}</span><span className="live-chip"><i /> SELECTED</span></div>
+              <div key={activeSkill.id}>
+                <h3>{activeSkill.label}</h3><p>{activeSkill.description}</p>
+                <p className="expertise-detail-label">What I build</p><p className="expertise-work">{activeSkill.work}</p>
+                <p className="expertise-detail-label">Technologies</p><ul className="tech-cloud">{activeSkill.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+                {activeSkill.relatedProjects.length > 0 && <div className="expertise-related"><span>Related projects</span><div>{activeSkill.relatedProjects.map((project) => <a key={project} href="#work">{project} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</div></div>}
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <section id="experience" className="section-shell experience-shell" aria-labelledby="experience-title">
         <div className="container">
@@ -235,9 +228,27 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="architecture" className="section-shell architecture-shell"><BlueprintGrid className="section-grid" /><div className="container"><div className="section-intro" data-section-reveal><SectionLabel number="04" children="Four chapters of engineering" /><p className="section-note">The way I think about moving from a product surface to a dependable delivery loop.</p></div><div className="chapter-layout"><div className="chapter-list" role="tablist" aria-label="Engineering chapters">{chapters.map((chapter) => <button key={chapter.id} className={chapter.id === chapterId ? "chapter-tab is-active" : "chapter-tab"} onClick={() => setChapterId(chapter.id)} role="tab" aria-selected={chapter.id === chapterId}><span>{chapter.step}</span><b>{chapter.title}</b><small>{chapter.kicker}</small></button>)}</div><div className="chapter-content" data-section-reveal><AnimatePresence mode="wait"><motion.div key={activeChapter.id} initial={{ opacity: 0, x: 14 }} animate={{ opacity: 1, x: 0 }} exit={{ opacity: 0, x: -14 }} transition={{ duration: 0.3 }}><h3>{activeChapter.title}</h3><p>{activeChapter.copy}</p></motion.div></AnimatePresence><ArchitectureDiagram chapter={activeChapter} /></div></div></div></section>
-
-      <section id="work" className="section-shell work-shell"><div className="container"><div className="section-intro" data-section-reveal><SectionLabel number="05" children="Selected professional work" /><p className="section-note">Three products, one recurring question: how do we make important data easier to act on?</p></div><div className="project-grid">{projects.map((project) => <article className="project-card" key={project.id} data-section-reveal><ProjectVisual tone={project.tone} id={project.code} /><div className="project-card-copy"><div className="project-meta"><span>{project.type}</span><span>{project.code}</span></div><h3>{project.title}</h3><p>{project.description}</p><p className="project-contribution">{project.contribution}</p><div className="tag-row">{project.stack.map((tag) => <span key={tag}>{tag}</span>)}</div></div><a className="project-link" href="#contact" aria-label={`Ask about ${project.title}`}><ArrowUpRight size={17} /></a></article>)}</div><div className="personal-note" data-section-reveal><span className="personal-mark"><Check size={15} /></span><div><p>Independent projects</p><span>No personal projects were included in the verified source material. This space is reserved for the next chapter.</span></div></div></div></section>
+      <section id="work" className="section-shell work-shell" aria-labelledby="work-title">
+        <div className="container">
+          <div className="work-heading" data-section-reveal>
+            <div><SectionLabel number="05" children="Selected professional work" /><h2 id="work-title">Three products, and the work behind them.</h2></div>
+            <p>Explore the products, technologies, and engineering contributions behind my professional work.</p>
+          </div>
+          <nav className="work-index" aria-label="Jump to a project" data-section-reveal>{projects.map((project) => <a key={project.id} href={`#project-${project.id}`}><span>{project.code}</span> {project.title}</a>)}</nav>
+          <div className="case-list">{projects.map((project) => <article id={`project-${project.id}`} className="case-card" key={project.id} data-section-reveal>
+            <div className="case-copy">
+              <p className="case-kicker">Project {project.code} <span>·</span> {project.type}</p>
+              <h3>{project.title}</h3>
+              <p className="case-lead">{project.description}</p>
+              <p className="case-context">{project.context}</p>
+              <ul className="case-stack" aria-label="Technologies used">{project.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul>
+            </div>
+            <figure className="case-media"><div className={`case-image case-image--${project.imageKind}`}><img src={project.image} alt={project.imageAlt} loading="lazy" /></div><figcaption>{project.imageKind === "logo" ? "Alliance brand logo" : `${project.title} product screenshot`}</figcaption></figure>
+            <div className="case-details"><h4>Engineering contributions</h4><ul className="case-contributions">{project.contributions.map((contribution) => <li key={contribution}><span className="case-check" aria-hidden="true"><Check size={11} strokeWidth={2.5} /></span><span>{contribution}</span></li>)}</ul></div>
+          </article>)}</div>
+          <div className="personal-note" data-section-reveal><span className="personal-mark"><Check size={15} /></span><div><p>Independent projects</p><span>No personal projects were included in the verified source material. This space is reserved for the next chapter.</span></div></div>
+        </div>
+      </section>
 
       <section id="contact" className="section-shell contact-shell"><div className="container"><div className="contact-panel"><BlueprintGrid className="contact-grid" /><div className="contact-copy" data-section-reveal><SectionLabel number="06" children="Contact" /><h2>Have a complex system that needs a clear next step?</h2><p>I&apos;m open to conversations about thoughtful product engineering, full-stack systems, and work that makes data more useful.</p><a className="button button--orange" href={`mailto:${profile.email}`}>Send an email <ArrowUpRight size={17} /></a></div><div className="contact-links" data-section-reveal><a href={`mailto:${profile.email}`}><Mail size={17} /><span><small>EMAIL</small>{profile.email}</span><ArrowUpRight size={16} /></a><a href={profile.github} target="_blank" rel="noreferrer"><Github size={17} /><span><small>GITHUB</small>YeHtet99</span><ArrowUpRight size={16} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /><span><small>LINKEDIN</small>ye-myint-htet</span><ArrowUpRight size={16} /></a></div></div><footer><span>© {new Date().getFullYear()} YE MYINT HTET</span><span>BUILT WITH CARE / MANDALAY</span><a href="#top">BACK TO TOP <ArrowUpRight size={13} /></a></footer></div></section>
     </main>

@@ -64,7 +64,9 @@ export const skills = [
     label: "Frontend engineering",
     index: "01",
     description:
-      "Interfaces that turn dense product workflows into calm, legible experiences.",
+      "Responsive interfaces for reporting, data entry, and everyday operations.",
+    work: "Build reusable components, forms, dashboards, and clear loading and error states.",
+    relatedProjects: ["NXStart", "Alliance HRMS"],
     technologies: ["React", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "MobX"]
   },
   {
@@ -72,7 +74,9 @@ export const skills = [
     label: "Backend engineering",
     index: "02",
     description:
-      "Service boundaries, validation, and REST APIs that keep product logic understandable.",
+      "Application services and APIs that connect product workflows with data.",
+    work: "Develop REST endpoints, validation, and reporting services using Node.js and Express.",
+    relatedProjects: ["NXStart", "NXMap"],
     technologies: ["Node.js", "Express.js", "REST APIs", "Validation"]
   },
   {
@@ -80,7 +84,9 @@ export const skills = [
     label: "Databases",
     index: "03",
     description:
-      "Data structures and query workflows for reporting-heavy applications.",
+      "Data models and queries for reporting-heavy applications.",
+    work: "Work with MongoDB models, aggregation pipelines, and Redis caching for reporting workflows.",
+    relatedProjects: ["NXStart", "NXMap"],
     technologies: ["MongoDB", "Mongoose", "Aggregation", "Redis"]
   },
   {
@@ -88,7 +94,9 @@ export const skills = [
     label: "Deployment & CI/CD",
     index: "04",
     description:
-      "Delivery systems that make shipping a repeatable part of engineering.",
+      "Development workflows and tools for repeatable software delivery.",
+    work: "Use CI/CD platforms and version-control tools to support development and delivery workflows.",
+    relatedProjects: [],
     technologies: ["GitHub Actions", "Azure Pipelines", "GitHub", "GitLab", "Azure DevOps"]
   }
 ];
@@ -141,67 +149,60 @@ export const experience = [
 export const projects = [
   {
     id: "nxstart",
-    code: "NX / 01",
+    code: "01",
     title: "NXStart",
-    type: "Professional product",
-    description: "ESG data management and reporting.",
-    contribution: "Product systems for structured ESG workflows and reporting surfaces.",
-    stack: ["React", "Node.js", "MongoDB", "Redis"],
-    tone: "orange"
-  },
-  {
-    id: "nxmap",
-    code: "NX / 02",
-    title: "NXMap",
-    type: "Professional product",
-    description: "Carbon emissions management.",
-    contribution: "Carbon reporting flows and CO2e-focused services for data-rich applications.",
-    stack: ["React", "Express.js", "MongoDB", "Excel"],
-    tone: "blue"
+    type: "ESG reporting platform",
+    description: "An ESG reporting platform for data entry, targets, and dashboards.",
+    context: "Teams work across reporting periods, organizations, and frameworks to manage disclosures and review ESG performance.",
+    contributions: [
+      "Built ESG data-entry and target-setup workflows with validation and organization-level configuration.",
+      "Developed dashboard and reporting APIs for KPI summaries and target-versus-actual analysis.",
+      "Handled loading, failed requests, and stale responses when reporting scope changes.",
+      "Implemented reporting-year and reporting-period logic across ESG workflows.",
+      "Delivered Excel import and export workflows and NXMap synchronization."
+    ],
+    stack: ["React", "JavaScript", "MobX", "Node.js", "Express.js", "MongoDB", "Bootstrap", "Material UI", "Tailwind CSS"],
+    image: "/projects/nxstart.png",
+    imageAlt: "NXStart ESG dashboard showing disclosure progress and completed targets",
+    imageKind: "screenshot"
   },
   {
     id: "alliance",
-    code: "ALL / 03",
+    code: "02",
     title: "Alliance HRMS",
-    type: "Professional product",
-    description: "HR management system.",
-    contribution: "HR workflows, React forms, reporting, and exports.",
-    stack: ["React", "JavaScript", "REST APIs", "Reporting"],
-    tone: "navy"
+    type: "HR operations",
+    description: "Employee leave and attendance workflows for HR teams.",
+    context: "The system supports leave requests, attendance reporting, filters, and exports for HR operations.",
+    contributions: [
+      "Developed interfaces for creating, viewing, editing, and cancelling leave requests.",
+      "Integrated leave workflows with REST APIs for balances, approvers, and attachments.",
+      "Built attendance and leave reports with month, branch, and department filters.",
+      "Implemented reporting tables with CSV, Excel, and PDF export options.",
+      "Built attendance-correction views connected to APIs for updating missing check-in and check-out records."
+    ],
+    stack: ["React.js", "JavaScript", "Node.js", "Express.js", "REST APIs", "DataTables", "Bootstrap", "Material UI", "Microsoft SQL"],
+    image: "/projects/alliance-logo.png",
+    imageAlt: "Alliance for Microfinance in Myanmar logo",
+    imageKind: "logo"
+  },
+  {
+    id: "nxmap",
+    code: "03",
+    title: "NXMap",
+    type: "Carbon emissions management",
+    description: "A carbon emissions platform for organization-level reporting.",
+    context: "NXMap brings together emissions data across company hierarchies, facilities, and reporting periods.",
+    contributions: [
+      "Developed emissions dashboards and organization-level breakdowns with configurable filters.",
+      "Built report-generation workflows for creating, editing, previewing, and submitting reports.",
+      "Implemented organization onboarding and company and facility hierarchy workflows.",
+      "Developed aggregation and calculation services for company, asset, and activity data.",
+      "Delivered Excel import and export workflows with workbook and row-level validation."
+    ],
+    stack: ["React", "JavaScript", "MobX", "Node.js", "Express.js", "MongoDB", "Bootstrap", "Material UI"],
+    image: "/projects/nxmap.png",
+    imageAlt: "NXMap emissions dashboard showing organizational greenhouse gas performance",
+    imageKind: "screenshot"
   }
 ];
 
-export const chapters = [
-  {
-    id: "frontend",
-    step: "01",
-    title: "Frontend Architecture",
-    kicker: "Make complexity legible",
-    copy: "Interfaces are the first architecture users feel. I focus on clear states, useful hierarchy, and frontend systems that keep product workflows readable.",
-    nodes: ["User interface", "React / Next.js", "State & forms"]
-  },
-  {
-    id: "api",
-    step: "02",
-    title: "Backend & API Architecture",
-    kicker: "Give every concern a boundary",
-    copy: "Product logic becomes easier to evolve when services, validation, and REST APIs have clear responsibilities.",
-    nodes: ["Product client", "Node / Express", "REST services"]
-  },
-  {
-    id: "data",
-    step: "03",
-    title: "Data & State Management",
-    kicker: "Structure the signal",
-    copy: "Reporting products rely on dependable data paths: document models, aggregation, caching, and state that supports the work instead of obscuring it.",
-    nodes: ["REST services", "MongoDB", "Redis cache"]
-  },
-  {
-    id: "delivery",
-    step: "04",
-    title: "Infrastructure & Delivery",
-    kicker: "Ship with a steady pulse",
-    copy: "Repeatable delivery is part of the product. CI/CD workflows keep engineering momentum visible from commit to release.",
-    nodes: ["GitHub / GitLab", "CI/CD pipeline", "Azure DevOps"]
-  }
-];
