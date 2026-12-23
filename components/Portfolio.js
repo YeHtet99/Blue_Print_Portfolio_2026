@@ -44,20 +44,22 @@ export default function Portfolio() {
 
   useEffect(() => {
     const currentRoot = root.current;
-    const revealItems = currentRoot.querySelectorAll("[data-reveal]");
     const ctx = gsap.context(() => {
-      gsap.fromTo(revealItems, { y: 28, autoAlpha: 0 }, {
-        y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.06, ease: "power3.out",
-        scrollTrigger: { trigger: currentRoot, start: "top top", toggleActions: "play none none reverse" }
-      });
-      gsap.utils.toArray(".section-shell").forEach((section) => {
-        gsap.fromTo(section.querySelectorAll("[data-section-reveal]"), { y: 24, autoAlpha: 0 }, {
-          y: 0, autoAlpha: 1, duration: 0.75, stagger: 0.08, ease: "power3.out",
-          scrollTrigger: { trigger: section, start: "top 76%", once: true }
-        });
-      });
       const motionPreferences = gsap.matchMedia();
       motionPreferences.add("(prefers-reduced-motion: no-preference)", () => {
+        gsap.fromTo(".hero-copy [data-reveal]", { y: 28, autoAlpha: 0 }, {
+          y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.06, ease: "power3.out", clearProps: "transform,opacity,visibility"
+        });
+        gsap.fromTo(".portrait-motion", { autoAlpha: 0 }, {
+          autoAlpha: 1, duration: 0.8, delay: 0.15, ease: "power3.out", clearProps: "opacity,visibility"
+        });
+        gsap.utils.toArray("[data-section-reveal]").forEach((element) => {
+          gsap.fromTo(element, { y: 24, autoAlpha: 0 }, {
+            y: 0, autoAlpha: 1, duration: 0.7, ease: "power3.out",
+            clearProps: "transform,opacity,visibility",
+            scrollTrigger: { trigger: element, start: "top 88%", once: true }
+          });
+        });
         gsap.fromTo(".about-copy strong", { backgroundSize: "0% 100%" }, {
           backgroundSize: "100% 100%",
           duration: 0.75,
@@ -66,8 +68,6 @@ export default function Portfolio() {
           scrollTrigger: { trigger: ".about-copy", start: "top 80%", once: true }
         });
       });
-      gsap.to(".hero-orbit", { rotate: 360, duration: 26, ease: "none", repeat: -1 });
-      gsap.to(".hero-orbit--inner", { rotate: -360, duration: 18, ease: "none", repeat: -1 });
     }, currentRoot);
     const sections = [...currentRoot.querySelectorAll("section[id]")];
     let frame = null;
@@ -153,10 +153,10 @@ export default function Portfolio() {
               <span className="portrait-corner portrait-corner--tl" aria-hidden="true" /><span className="portrait-corner portrait-corner--tr" aria-hidden="true" /><span className="portrait-corner portrait-corner--bl" aria-hidden="true" /><span className="portrait-corner portrait-corner--br" aria-hidden="true" />
               <svg className="leaders" viewBox="0 0 360 480" preserveAspectRatio="none" aria-hidden="true"><path className="p1" pathLength="100" d="M105 277 L40 150 L-18 150" /><path className="p2" pathLength="100" d="M259 277 L318 70 L392 70" /><path className="p1" pathLength="100" d="M180 367 L40 300 L-18 300" /><path className="p2" pathLength="100" d="M250 384 L392 384" /></svg>
               <span className="profile-dot" style={{ left: 105, top: 277 }} aria-hidden="true" /><span className="profile-dot" style={{ left: 259, top: 277 }} aria-hidden="true" /><span className="profile-dot" style={{ left: 180, top: 367 }} aria-hidden="true" /><span className="profile-dot" style={{ left: 250, top: 384 }} aria-hidden="true" />
-              <div className="ann ann-l" style={{ top: 150 }}><b>Full-stack</b><span>React + Node.js,<br />front to back</span></div>
-              <div className="ann ann-r ann-orange" style={{ top: 70 }}><b>4+ years</b><span>Evercomm Singapore<br />· Kumo Solutions</span></div>
-              <div className="ann ann-l" style={{ top: 300 }}><b>ESG &amp; emissions</b><span>NXStart · NXMap<br />dashboards</span></div>
-              <div className="ann ann-r" style={{ top: 384 }}><b>HR operations</b><span>Alliance HRMS leave<br />&amp; attendance</span></div>
+              <div className="ann ann-l" style={{ top: 150 }}><b>Full-stack engineering</b><span>React.js · Node.js</span></div>
+              <div className="ann ann-r ann-orange" style={{ top: 70 }}><b>4+ years’ experience</b><span>Evercomm Singapore<br />· Kumo Solutions</span></div>
+              <div className="ann ann-l" style={{ top: 300 }}><b>ESG &amp; carbon reporting</b><span>NXStart · NXMap</span></div>
+              <div className="ann ann-r" style={{ top: 384 }}><b>HR operations</b><span>Alliance HRMS<br />· Leave &amp; attendance</span></div>
             </figure>
           </div>
           </motion.div>
@@ -243,7 +243,7 @@ export default function Portfolio() {
               <p className="case-context">{project.context}</p>
               <ul className="case-stack" aria-label="Technologies used">{project.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul>
             </div>
-            <figure className="case-media"><div className={`case-image case-image--${project.imageKind}`}><img src={project.image} alt={project.imageAlt} loading="lazy" /></div><figcaption>{project.imageKind === "logo" ? "Alliance brand logo" : `${project.title} product screenshot`}</figcaption></figure>
+            <figure className="case-media"><div className={`case-image case-image--${project.imageKind}`}><img src={project.image} alt={project.imageAlt} loading="lazy" /></div><figcaption>{`${project.title} product screenshot`}</figcaption></figure>
             <div className="case-details"><h4>Engineering contributions</h4><ul className="case-contributions">{project.contributions.map((contribution) => <li key={contribution}><span className="case-check" aria-hidden="true"><Check size={11} strokeWidth={2.5} /></span><span>{contribution}</span></li>)}</ul></div>
           </article>)}</div>
           <div className="personal-note" data-section-reveal><span className="personal-mark"><Check size={15} /></span><div><p>Independent projects</p><span>No personal projects were included in the verified source material. This space is reserved for the next chapter.</span></div></div>
