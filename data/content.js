@@ -5,7 +5,7 @@ export const profile = {
   location: "Mandalay, Myanmar",
   email: "yemyinthtet99999@gmail.com",
   github: "https://github.com/YeHtet99",
-  linkedin: "https://www.linkedin.com/in/ye-myint-htet-73a88122/",
+  linkedin: "https://www.linkedin.com/in/ye-myint-htet-73a88122a/",
   summary:
     "I build clear, reliable applications for ESG reporting, carbon management, and HR operations."
 };

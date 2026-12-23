@@ -7,6 +7,7 @@ import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { experience, navigation, profile, projects, skills } from "@/data/content";
 import EngineeringDisciplines from "@/components/disciplines/EngineeringDisciplines";
+import ContactForm from "@/components/contact/ContactForm";
 
 gsap.registerPlugin(ScrollTrigger);
 
@@ -22,8 +23,7 @@ function SectionLabel({ number, children }) {
 function BlueprintMark() {
   return (
     <span className="blueprint-mark" aria-hidden="true">
-      <span />
-      <span />
+      <span>YE</span>
     </span>
   );
 }
@@ -121,7 +121,7 @@ export default function Portfolio() {
     <main ref={root}>
       <div className="scroll-progress" aria-hidden="true" />
       <header className="site-header">
-        <a href="#top" className="brand" aria-label="Ye Myint Htet home"><BlueprintMark /><span>YE / MYINT HTET</span></a>
+        <a href="#top" className="brand" aria-label="Ye Myint Htet home"><BlueprintMark /><span>YE.dev</span></a>
         <nav className="desktop-nav" aria-label="Primary navigation">
           {navigation.map((item) => <a key={item.id} className={activeSection === item.id ? "is-active" : ""} aria-current={activeSection === item.id ? "location" : undefined} href={`#${item.id}`}>{item.label}<span /></a>)}
         </nav>
@@ -250,7 +250,29 @@ export default function Portfolio() {
         </div>
       </section>
 
-      <section id="contact" className="section-shell contact-shell"><div className="container"><div className="contact-panel"><BlueprintGrid className="contact-grid" /><div className="contact-copy" data-section-reveal><SectionLabel number="06" children="Contact" /><h2>Have a complex system that needs a clear next step?</h2><p>I&apos;m open to conversations about thoughtful product engineering, full-stack systems, and work that makes data more useful.</p><a className="button button--orange" href={`mailto:${profile.email}`}>Send an email <ArrowUpRight size={17} /></a></div><div className="contact-links" data-section-reveal><a href={`mailto:${profile.email}`}><Mail size={17} /><span><small>EMAIL</small>{profile.email}</span><ArrowUpRight size={16} /></a><a href={profile.github} target="_blank" rel="noreferrer"><Github size={17} /><span><small>GITHUB</small>YeHtet99</span><ArrowUpRight size={16} /></a><a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} /><span><small>LINKEDIN</small>ye-myint-htet</span><ArrowUpRight size={16} /></a></div></div><footer><span>© {new Date().getFullYear()} YE MYINT HTET</span><span>BUILT WITH CARE / MANDALAY</span><a href="#top">BACK TO TOP <ArrowUpRight size={13} /></a></footer></div></section>
+      <section id="contact" className="section-shell contact-shell" aria-labelledby="contact-title">
+        <div className="container">
+          <div className="contact-panel">
+            <BlueprintGrid className="contact-grid" />
+            <div className="contact-info" data-section-reveal>
+              <div className="contact-copy">
+                <SectionLabel number="06" children="Contact" />
+                <h2 id="contact-title">Let’s build something useful.</h2>
+                <p>I’m open to conversations about software engineering opportunities, full-stack development, and collaboration.</p>
+              </div>
+              <div className="contact-links">
+                <p className="contact-links-heading">Get in touch</p>
+                <a href={`mailto:${profile.email}`}><Mail size={17} aria-hidden="true" /><span><small>EMAIL</small>{profile.email}</span><ArrowUpRight size={16} aria-hidden="true" /></a>
+                <a href={profile.linkedin} target="_blank" rel="noreferrer"><Linkedin size={17} aria-hidden="true" /><span><small>LINKEDIN</small>Ye Myint Htet</span><ArrowUpRight size={16} aria-hidden="true" /></a>
+                <a href={profile.github} target="_blank" rel="noreferrer"><Github size={17} aria-hidden="true" /><span><small>GITHUB</small>YeHtet99</span><ArrowUpRight size={16} aria-hidden="true" /></a>
+                <p className="contact-location">Based in {profile.location}</p>
+              </div>
+            </div>
+            <div className="contact-form-wrap" data-section-reveal><ContactForm email={profile.email} /></div>
+          </div>
+          <footer><span>© {new Date().getFullYear()} YE MYINT HTET</span><span>BUILT WITH CARE / MANDALAY</span><a href="#top">BACK TO TOP <ArrowUpRight size={13} /></a></footer>
+        </div>
+      </section>
     </main>
   );
 }
