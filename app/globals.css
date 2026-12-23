@@ -390,7 +390,13 @@ h1 em { color: var(--orange); font-style: normal; }
 .case-context { margin-top: 16px; color: #4b627f; font-size: 14px; line-height: 1.7; }
 .case-stack { display: flex; flex-wrap: wrap; gap: 7px; margin: 22px 0 0; padding: 0; list-style: none; }
 .case-stack li { padding: 6px 8px; border: 1px solid #d6e9ef; background: #f2f9fc; color: #17669e; font: 11px/1.4 var(--mono); }
-.about-focus span, .expertise-detail .tech-cloud li, .experience-technologies li, .case-stack li { padding: 7px 10px; border: 1px solid #d0e7ef; background: #f2f9fc; color: #17669e; font: 500 12px/1.4 var(--mono); }
+.about-focus span, .expertise-detail .tech-cloud li, .experience-technologies li, .case-stack li { padding: 7px 10px; border: 1px solid #d0e7ef; background: #f2f9fc; color: #17669e; font: 500 12px/1.4 var(--mono); transition: transform .2s ease, border-color .2s ease; }
+@media (hover: hover) {
+  .about-focus span:hover, .expertise-detail .tech-cloud li:hover, .experience-technologies li:hover, .case-stack li:hover { transform: translateY(-2px); border-color: var(--orange); }
+}
+@media (prefers-reduced-motion: reduce) {
+  .about-focus span:hover, .expertise-detail .tech-cloud li:hover, .experience-technologies li:hover, .case-stack li:hover { transform: none; }
+}
 .case-details { grid-column: 1 / -1; padding-top: 24px; border-top: 1px solid var(--line); }
 .case-details h4 { margin: 0 0 16px; color: var(--ink); font: 500 11px/1.4 var(--mono); letter-spacing: .07em; text-transform: uppercase; }
 .case-contributions { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px 36px; margin: 0; padding: 0; list-style: none; color: #425a70; font-size: 14px; line-height: 1.6; }

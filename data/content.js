@@ -25,7 +25,7 @@ export const disciplines = [
     number: "01",
     phase: "INTERFACE",
     title: "Frontend Engineering",
-    stack: "React · Next.js · TypeScript · Tailwind",
+    stack: "React.js · Next.js · TypeScript · Tailwind",
     description: "Building responsive interfaces, reusable components, and interactive dashboards.",
     diagram: "frontend"
   },
@@ -67,7 +67,7 @@ export const skills = [
       "Responsive interfaces for reporting, data entry, and everyday operations.",
     work: "Build reusable components, forms, dashboards, and clear loading and error states.",
     relatedProjects: ["NXStart", "Alliance HRMS"],
-    technologies: ["React", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "MobX"]
+    technologies: ["React.js", "Next.js", "JavaScript", "TypeScript", "Tailwind CSS", "MobX"]
   },
   {
     id: "backend",
@@ -114,7 +114,7 @@ export const experience = [
       "Handled loading and failed requests to prevent stale KPI values from appearing.",
       "Contributed to target setup and data-entry workflows."
     ],
-    tags: ["React", "MobX", "Node.js", "MongoDB"]
+    tags: ["React.js", "MobX", "Node.js", "MongoDB"]
   },
   {
     number: "02",
@@ -128,7 +128,7 @@ export const experience = [
       "Worked on reporting across parent companies, subsidiaries, and facilities.",
       "Contributed to CO₂e aggregation and Excel import and export workflows."
     ],
-    tags: ["React", "Node.js", "Express", "MongoDB"]
+    tags: ["React.js", "Node.js", "Express", "MongoDB"]
   },
   {
     number: "03",
@@ -142,7 +142,7 @@ export const experience = [
       "Worked on attendance reports with branch and department filters.",
       "Contributed to CSV, Excel, and PDF exports."
     ],
-    tags: ["React", "REST APIs", "DataTables"]
+    tags: ["React.js", "REST APIs", "DataTables"]
   }
 ];
 
@@ -161,7 +161,7 @@ export const projects = [
       "Implemented reporting-year and reporting-period logic across ESG workflows.",
       "Delivered Excel import and export workflows and NXMap synchronization."
     ],
-    stack: ["React", "JavaScript", "MobX", "Node.js", "Express.js", "MongoDB", "Bootstrap", "Material UI", "Tailwind CSS"],
+    stack: ["React.js", "JavaScript", "MobX", "Node.js", "Express.js", "MongoDB", "Bootstrap", "Material UI", "Tailwind CSS"],
     image: "/projects/nxstart.png",
     imageAlt: "NXStart ESG dashboard showing disclosure progress and completed targets",
     imageKind: "screenshot"
@@ -199,7 +199,7 @@ export const projects = [
       "Developed aggregation and calculation services for company, asset, and activity data.",
       "Delivered Excel import and export workflows with workbook and row-level validation."
     ],
-    stack: ["React", "JavaScript", "MobX", "Node.js", "Express.js", "MongoDB", "Bootstrap", "Material UI"],
+    stack: ["React.js", "JavaScript", "MobX", "Node.js", "Express.js", "MongoDB", "Bootstrap", "Material UI"],
     image: "/projects/nxmap.png",
     imageAlt: "NXMap emissions dashboard showing organizational greenhouse gas performance",
     imageKind: "screenshot"
