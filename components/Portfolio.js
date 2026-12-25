@@ -2,7 +2,7 @@
 
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useMotionValue, useSpring } from "framer-motion";
-import { ArrowDownRight, ArrowUpRight, Check, Github, Linkedin, Mail, Menu, MoveUpRight, X } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, BriefcaseBusiness, CalendarDays, Check, Github, GraduationCap, Languages, Linkedin, Mail, Menu, MoveUpRight, X } from "lucide-react";
 import gsap from "gsap";
 import { ScrollTrigger } from "gsap/ScrollTrigger";
 import { experience, navigation, profile, projects, skills } from "@/data/content";
@@ -173,11 +173,13 @@ export default function Portfolio() {
               <p>I’m a software engineer with <strong>over four years of full-stack experience</strong> building applications for ESG reporting, carbon emissions management, and HR operations.</p>
               <p>My work spans <strong>responsive interfaces, backend services, and data workflows</strong>—turning complex business requirements into practical, maintainable software.</p>
               <p>I focus on <strong>reliable user experiences</strong>, from clear loading and error states to consistent reporting and reusable components.</p>
+              <div className="about-education"><GraduationCap size={20} aria-hidden="true" /><div><span>Education</span><strong>Bachelor’s Degree in Information Technology</strong><span>Technology University Mandalay · 2026</span></div></div>
+              <div className="about-education"><Languages size={20} aria-hidden="true" /><div><span>Language certification</span><strong>JLPT N3</strong><span>Passed in 2026</span></div></div>
               <div className="about-focus" aria-label="Areas of focus"><span>Full-stack development</span><span>Reporting workflows</span><span>System integration</span></div>
               <a className="text-link" href="#expertise">See how I work <ArrowDownRight size={16} /></a>
             </div>
           </div>
-          <div className="stats-row"><div data-section-reveal><strong>04<span>+</span></strong><small>YEARS OF EXPERIENCE</small></div><div data-section-reveal><strong>03</strong><small>PROFESSIONAL PRODUCTS</small></div><div data-section-reveal><strong>N3</strong><small>JLPT PASSED</small></div></div>
+          <div className="stats-row"><div data-section-reveal><strong>04<span>+</span></strong><small>YEARS OF EXPERIENCE</small></div><div data-section-reveal><strong>04</strong><small>PROFESSIONAL PRODUCTS</small></div><div data-section-reveal><strong>N3</strong><small>JLPT PASSED</small></div></div>
         </div>
       </section>
 
@@ -186,7 +188,7 @@ export default function Portfolio() {
       <section id="expertise" className="section-shell expertise-shell" aria-labelledby="expertise-title">
         <div className="container">
           <div className="section-intro" data-section-reveal>
-            <div><SectionLabel number="02" children="Technical expertise" /><h2 id="expertise-title" className="expertise-title">Tools, applied with purpose.</h2></div>
+            <div><SectionLabel number="03" children="Technical expertise" /><h2 id="expertise-title" className="expertise-title">Tools, applied with purpose.</h2></div>
             <p className="section-note">Explore the tools I use and the work they support.</p>
           </div>
           <div className="expertise-layout">
@@ -199,7 +201,7 @@ export default function Portfolio() {
                 <h3>{activeSkill.label}</h3><p>{activeSkill.description}</p>
                 <p className="expertise-detail-label">What I build</p><p className="expertise-work">{activeSkill.work}</p>
                 <p className="expertise-detail-label">Technologies</p><ul className="tech-cloud">{activeSkill.technologies.map((technology) => <li key={technology}>{technology}</li>)}</ul>
-                {activeSkill.relatedProjects.length > 0 && <div className="expertise-related"><span>Related projects</span><div>{activeSkill.relatedProjects.map((project) => <a key={project} href="#work">{project} <ArrowUpRight size={13} aria-hidden="true" /></a>)}</div></div>}
+                {activeSkill.relatedProjects.length > 0 && <div className="expertise-related"><span>Related projects</span><div>{activeSkill.relatedProjects.map((project) => { const match = projects.find((item) => item.title === project); return <a key={project} href={match ? `#project-${match.id}` : "#work"}>{project} <ArrowUpRight size={13} aria-hidden="true" /></a>; })}</div></div>}
               </div>
             </div>
           </div>
@@ -209,7 +211,7 @@ export default function Portfolio() {
       <section id="experience" className="section-shell experience-shell" aria-labelledby="experience-title">
         <div className="container">
           <div className="section-intro" data-section-reveal>
-            <div><SectionLabel number="03" children="Professional experience" /><h2 id="experience-title" className="experience-title">Building systems that matter.</h2></div>
+            <div><SectionLabel number="04" children="Professional experience" /><h2 id="experience-title" className="experience-title">Building systems that matter.</h2></div>
             <p className="section-note">Roles, products, and the contributions behind the systems I’ve helped build.</p>
           </div>
           <div className="experience-list">
@@ -217,7 +219,7 @@ export default function Portfolio() {
               <div className="experience-number" aria-hidden="true">{item.number}</div>
               <div className="experience-main">
                 <div className="experience-heading"><div><h3>{item.role}</h3><p>{item.company}</p></div><span className="experience-period">{index === 0 && <span className="experience-current-dot" aria-hidden="true" />}{item.period}</span></div>
-                <p className="experience-project"><span>Project</span> {item.project}</p>
+                <p className="experience-project"><span>{item.projectLabel || "Project"}</span> {item.project}</p>
                 <p className="experience-summary">{item.summary}</p>
                 <p className="experience-contributions-label">Selected contributions</p>
                 <ul className="experience-contributions">{item.contributions.map((contribution) => <li key={contribution}>{contribution}</li>)}</ul>
@@ -231,7 +233,7 @@ export default function Portfolio() {
       <section id="work" className="section-shell work-shell" aria-labelledby="work-title">
         <div className="container">
           <div className="work-heading" data-section-reveal>
-            <div><SectionLabel number="05" children="Selected professional work" /><h2 id="work-title">Three products, and the work behind them.</h2></div>
+            <div><SectionLabel number="05" children="Selected professional work" /><h2 id="work-title">Four products, and the work behind them.</h2></div>
             <p>Explore the products, technologies, and engineering contributions behind my professional work.</p>
           </div>
           <nav className="work-index" aria-label="Jump to a project" data-section-reveal>{projects.map((project) => <a key={project.id} href={`#project-${project.id}`}><span>{project.code}</span> {project.title}</a>)}</nav>
@@ -239,14 +241,14 @@ export default function Portfolio() {
             <div className="case-copy">
               <p className="case-kicker">Project {project.code} <span>·</span> {project.type}</p>
               <h3>{project.title}</h3>
+              <div className="case-role"><span><BriefcaseBusiness size={16} aria-hidden="true" />{project.role}</span><span><CalendarDays size={16} aria-hidden="true" />{project.period}</span></div>
               <p className="case-lead">{project.description}</p>
               <p className="case-context">{project.context}</p>
               <ul className="case-stack" aria-label="Technologies used">{project.stack.map((technology) => <li key={technology}>{technology}</li>)}</ul>
             </div>
-            <figure className="case-media"><div className={`case-image case-image--${project.imageKind}`}><img src={project.image} alt={project.imageAlt} loading="lazy" /></div><figcaption>{`${project.title} product screenshot`}</figcaption></figure>
+            <figure className="case-media"><div className={`case-image case-image--${project.imageKind}`}><img src={project.image} alt={project.imageAlt} loading="lazy" /></div><figcaption>{project.imageKind === "logo" ? `${project.title} logo` : `${project.title} product screenshot`}</figcaption></figure>
             <div className="case-details"><h4>Engineering contributions</h4><ul className="case-contributions">{project.contributions.map((contribution) => <li key={contribution}><span className="case-check" aria-hidden="true"><Check size={11} strokeWidth={2.5} /></span><span>{contribution}</span></li>)}</ul></div>
           </article>)}</div>
-          <div className="personal-note" data-section-reveal><span className="personal-mark"><Check size={15} /></span><div><p>Independent projects</p><span>No personal projects were included in the verified source material. This space is reserved for the next chapter.</span></div></div>
         </div>
       </section>
 

@@ -36,10 +36,10 @@ function FlowDot({ points, duration = 5 }) {
 }
 
 function VerticalDiagram({ label, caption, nodes }) {
-  return <svg className="discipline-diagram discipline-diagram--vertical" viewBox="0 0 300 300" role="img" aria-label={label}>
+  return <svg className="discipline-diagram discipline-diagram--vertical" viewBox={`0 0 300 ${nodes.length * 60 + 60}`} role="img" aria-label={label}>
     <text className="diagram-caption" x="16" y="18">{caption}</text>
     <path className="diagram-rule" d="M16 28H160" />
-    <path className="diagram-dash" d="M150 82V100 M150 142V160 M150 202V220" />
+    <path className="diagram-dash" d={nodes.slice(1).map((_, index) => `M150 ${82 + index * 60}V${100 + index * 60}`).join(" ")} />
     {nodes.map((node, index) => <DiagramNode key={node} x={70} y={40 + index * 60} width={160} height={42} className={index % 2 ? "diagram-accent" : ""}>{node}</DiagramNode>)}
     <FlowDot points={nodes.map((_, index) => [150, 61 + index * 60])} />
   </svg>;
@@ -57,14 +57,15 @@ function DisciplineDiagram({ type }) {
   }
 
   if (type === "backend") {
-    return <><svg className="discipline-diagram discipline-diagram--horizontal" viewBox="0 0 440 190" role="img" aria-label="Backend API diagram">
+    return <><svg className="discipline-diagram discipline-diagram--horizontal" viewBox="0 0 550 190" role="img" aria-label="Backend API flow: Request, Router, Validation, Controller, Service">
       <text className="diagram-caption" x="16" y="18">REQUEST / RESPONSE FLOW</text><path className="diagram-rule" d="M16 28H142" />
-      <path className="diagram-dash" d="M78 101H100 M184 101H206 M306 101H328" />
+      <path className="diagram-dash" d="M78 101H100 M184 101H206 M296 101H318 M418 101H440" />
       <DiagramNode x={12} y={80} width={66} height={42}>Request</DiagramNode>
       <DiagramNode x={100} y={80} width={84} height={42} className="diagram-accent">Router</DiagramNode>
-      <DiagramNode x={206} y={80} width={100} height={42}>Controller</DiagramNode>
-      <DiagramNode x={328} y={80} width={94} height={42} className="diagram-accent">Service</DiagramNode><FlowDot points={[[45, 101], [142, 101], [256, 101], [375, 101]]} />
-    </svg><VerticalDiagram label="Backend API diagram" caption="REQUEST / RESPONSE FLOW" nodes={["Request", "Router", "Controller", "Service"]} /></>;
+      <DiagramNode x={206} y={80} width={90} height={42}>Validation</DiagramNode>
+      <DiagramNode x={318} y={80} width={100} height={42} className="diagram-accent">Controller</DiagramNode>
+      <DiagramNode x={440} y={80} width={94} height={42}>Service</DiagramNode><FlowDot points={[[45, 101], [142, 101], [251, 101], [368, 101], [487, 101]]} />
+    </svg><VerticalDiagram label="Backend API flow: Request, Router, Validation, Controller, Service" caption="REQUEST / RESPONSE FLOW" nodes={["Request", "Router", "Validation", "Controller", "Service"]} /></>;
   }
 
   if (type === "data") {
@@ -104,7 +105,7 @@ export default function EngineeringDisciplines() {
 
   return <section id="disciplines" className="section-shell disciplines-shell">
     <div className="container disciplines-container">
-      <div className="disciplines-heading" data-section-reveal><div><div className="disciplines-eyebrow"><span />CAPABILITIES</div><h2>Engineering Disciplines</h2></div><p>Four connected areas of work, from the interface a user touches to the pipeline that ships it.</p></div>
+      <div className="disciplines-heading" data-section-reveal><div><div className="section-label" aria-label="02 Disciplines"><span>02</span><span>Disciplines</span></div><h2>How I build</h2></div><p>Four connected areas of work, from the interface a user touches to the pipeline that ships it.</p></div>
       <div className="disciplines-grid">{disciplines.map((discipline) => <DisciplineCard key={discipline.id} discipline={discipline} active={activeId === discipline.id} onActivate={() => setActiveId(discipline.id)} />)}</div>
     </div>
   </section>;
