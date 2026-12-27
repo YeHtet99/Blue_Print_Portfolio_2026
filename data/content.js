@@ -168,8 +168,8 @@ export const projects = [
       "Delivered Excel import and export workflows and NXMap synchronization."
     ],
     stack: ["React.js", "JavaScript", "MobX", "Node.js", "Express.js", "MongoDB", "Bootstrap", "Material UI", "Tailwind CSS"],
-    image: "/projects/nxstart.png",
-    imageAlt: "NXStart ESG dashboard showing disclosure progress and completed targets",
+    image: "/projects/nxstart-login.png",
+    imageAlt: "NXStart login screen",
     imageKind: "screenshot"
   },
   {
@@ -210,8 +210,8 @@ export const projects = [
       "Delivered Excel import and export workflows with workbook and row-level validation."
     ],
     stack: ["React.js", "JavaScript", "MobX", "Node.js", "Express.js", "MongoDB", "Bootstrap", "Material UI"],
-    image: "/projects/nxmap.png",
-    imageAlt: "NXMap emissions dashboard showing organizational greenhouse gas performance",
+    image: "/projects/nxmap-login.png",
+    imageAlt: "NXMap login screen",
     imageKind: "screenshot"
   },
   {
